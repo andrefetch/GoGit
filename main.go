@@ -5,8 +5,12 @@ import (
 )
 
 // scans a given path, crawls subfolders
-func scan(path string) {
-	print("scan")
+func scan(folder string) {
+	fmt.Printf("Found folders:\n\n")
+	repositories := recursiveScanFolder(folder)
+	filePath := getDotFilePath()
+	addNewSliceElementsToFile(filePath, repositories)
+	fmt.Printf("\n\nSuccessfuly added\n\n")
 }
 
 // stats generate a nice gragh
